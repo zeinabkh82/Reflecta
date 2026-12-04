@@ -1,0 +1,56 @@
+:root {
+    font-family: Tahoma, Arial, sans-serif;
+    color: #233b32;
+    background: #f7f6f1;
+    line-height: 1.8;
+    --surface: #fffefa;
+    --ink: #233b32;
+    --muted: #56685e;
+    --primary: #245748;
+    --tint: #e3ede2;
+    --border: #d6dfd3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 280px;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--primary);
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+:focus-visible {
+    outline: 3px solid #587b55;
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
