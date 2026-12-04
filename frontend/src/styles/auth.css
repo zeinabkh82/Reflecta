@@ -1,0 +1,143 @@
+.auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    background: #f5f6fb;
+    color: #20233c;
+}
+
+.auth-card {
+    width: min(100%, 430px);
+    padding: clamp(24px, 5vw, 40px);
+    background: #fff;
+    border: 1px solid #dfe2ef;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgb(39 31 79 / 7%);
+}
+
+.auth-logo {
+    display: block;
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    line-height: 1.5;
+}
+
+.auth-heading p,
+.auth-switch,
+.auth-status {
+    color: #575e74;
+    font-size: 0.94rem;
+    line-height: 1.9;
+}
+
+.auth-heading p {
+    margin: 6px 0 24px;
+}
+
+.auth-form,
+.auth-field {
+    display: grid;
+}
+
+.auth-form {
+    gap: 18px;
+}
+
+.auth-field {
+    gap: 6px;
+}
+
+.auth-field label {
+    font-weight: 600;
+}
+
+.auth-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+    color: #20233c;
+    background: #fcfcff;
+    border: 1px solid #b9bfd1;
+    border-radius: 12px;
+}
+
+.auth-password {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.auth-reveal,
+.auth-submit {
+    min-height: 46px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-reveal {
+    padding: 0 12px;
+    color: #563ca8;
+    background: #f2eefc;
+    border: 1px solid #dfd7f4;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 4px;
+    color: white;
+    background: #6045bd;
+    border: 0;
+}
+
+.auth-submit:hover {
+    background: #5036a7;
+}
+
+.auth-card :focus-visible {
+    outline: 3px solid #7054c5;
+    outline-offset: 3px;
+}
+
+.auth-switch {
+    margin: 24px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #e4e6f0;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #563ca8;
+    font-weight: 700;
+}
+
+.auth-status {
+    margin: 0;
+}
+
+.auth-status:empty {
+    display: none;
+}
+
+@media (max-width: 520px) {
+    .auth-page {
+        align-items: start;
+        padding-top: max(24px, env(safe-area-inset-top));
+    }
+    .auth-card {
+        border-radius: 18px;
+    }
+}

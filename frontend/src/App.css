@@ -1,0 +1,499 @@
+.app-shell {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.sidebar {
+    padding: 32px 18px;
+    background: #edf1e8;
+    border-inline-end: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px 14px 5px 14px;
+    background: var(--primary);
+    color: white;
+}
+
+.navigation {
+    display: grid;
+    gap: 6px;
+    margin-top: 40px;
+}
+
+.navigation a {
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.navigation a[aria-current="page"] {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+}
+
+.workspace {
+    width: min(100%, 900px);
+    margin-inline: auto;
+    padding: clamp(24px, 5vw, 64px);
+    min-width: 0;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.eyebrow,
+.muted,
+time {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.45;
+}
+
+h2 {
+    font-size: clamp(1.13rem, 2vw, 1.45rem);
+}
+
+.editor-card,
+.entry-card,
+.empty-state {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+}
+
+.editor-card {
+    padding: clamp(18px, 4vw, 34px);
+}
+
+.editor-heading,
+.editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.text-button,
+.primary-button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    padding: 8px 16px;
+}
+
+.text-button {
+    color: var(--primary);
+    background: var(--tint);
+}
+
+.primary-button {
+    color: white;
+    background: var(--primary);
+}
+
+.prompt {
+    margin-top: 14px;
+    color: var(--primary);
+}
+
+.journal-input {
+    width: 100%;
+    margin: 18px 0 12px;
+    padding: 12px 4px;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    line-height: 2.1;
+    resize: vertical;
+}
+
+.search-label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.entry-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.entry-card,
+.empty-state {
+    padding: 18px 22px;
+}
+
+.entry-card summary {
+    cursor: pointer;
+}
+
+.entry-preview {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.entry-body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 14px;
+}
+
+.empty-state a,
+.empty-state button {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.status-message {
+    margin-top: 14px;
+    color: var(--muted);
+}
+
+@media (max-width: 720px) {
+    .app-shell {
+        display: block;
+    }
+    .sidebar {
+        padding: 14px 20px;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .navigation {
+        position: fixed;
+        z-index: 5;
+        inset-inline: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 0;
+        padding: 8px 16px max(8px, env(safe-area-inset-bottom));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+    }
+    .navigation a {
+        flex: 1;
+        text-align: center;
+        max-width: 180px;
+    }
+    .workspace {
+        padding: 24px 16px 100px;
+    }
+}
+
+:root {
+    font-family: 'Vazirmatn Variable', Tahoma, sans-serif;
+    --canvas: #f5f6fb;
+    --surface: #ffffff;
+    --ink: #20233c;
+    --muted: #656b82;
+    --primary: #6045bd;
+    --tint: #efebfc;
+    --border: #dfe2ef;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+body {
+    background: var(--canvas);
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+.app-shell {
+    grid-template-columns: 208px minmax(0, 1fr);
+}
+
+.sidebar {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.brand {
+    color: var(--ink);
+}
+
+.brand-mark {
+    background: var(--primary);
+}
+
+.navigation a:hover {
+    background: var(--tint);
+}
+
+.navigation a[aria-current="page"] {
+    color: var(--primary);
+    background: var(--tint);
+    box-shadow: inset -3px 0 var(--primary);
+}
+
+.workspace {
+    width: min(100%, 1240px);
+    padding: clamp(24px, 4vw, 56px);
+}
+
+.today-header,
+.panel-title,
+.archive-link,
+.writing-actions,
+.idea-button,
+.save-button {
+    display: flex;
+    align-items: center;
+}
+
+.today-header,
+.writing-actions {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.today-header {
+    margin-bottom: 24px;
+}
+
+.today-header h1 {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.today-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.archive-link,
+.idea-button,
+.save-button {
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.archive-link {
+    text-decoration: none;
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.today-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.writing-panel,
+.recent-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 3px 12px rgb(34 33 65 / 4%);
+}
+
+.writing-panel {
+    padding: clamp(18px, 2.5vw, 32px);
+}
+
+.recent-panel {
+    padding: 22px;
+}
+
+.panel-title {
+    gap: 10px;
+}
+
+.panel-title h2 {
+    font-size: 1.12rem;
+}
+
+.icon-tile {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    color: var(--primary);
+    background: var(--tint);
+}
+
+.writing-area {
+    display: block;
+    width: 100%;
+    min-height: 230px;
+    margin: 20px 0 12px;
+    padding: 12px;
+    color: var(--ink);
+    background: #fcfcff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 1.02rem;
+    line-height: 2.1;
+    resize: vertical;
+}
+
+.writing-area::placeholder {
+    color: var(--muted);
+}
+
+.writing-actions {
+    flex-wrap: wrap;
+    padding-top: 12px;
+}
+
+.idea-button {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.save-button {
+    background: var(--primary);
+    color: white;
+    border: 1px solid transparent;
+}
+
+.save-button:enabled:hover {
+    background: #5036a7;
+}
+
+.idea-button:hover,
+.archive-link:hover {
+    background: var(--tint);
+}
+
+.writing-prompt,
+.recent-empty {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+.writing-prompt {
+    padding: 10px 14px;
+    background: var(--tint);
+    border-radius: 12px;
+}
+
+.recent-empty {
+    margin-top: 16px;
+}
+
+.recent-entry {
+    border-top: 1px solid var(--border);
+    margin-top: 14px;
+    padding-top: 14px;
+}
+
+.recent-entry summary {
+    cursor: pointer;
+}
+
+.recent-entry time {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.recent-entry summary span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-entry p {
+    margin-top: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+:focus-visible {
+    outline-color: var(--primary);
+}
+
+@media (max-width: 1000px) {
+    .today-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .workspace {
+        padding: 24px 16px 100px;
+    }
+    .navigation {
+        background: var(--surface);
+    }
+    .navigation a[aria-current="page"] {
+        box-shadow: none;
+    }
+    .writing-area {
+        min-height: 190px;
+    }
+}
+
+.sidebar .brand {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+.brand-logo {
+    display: block;
+    width: 152px;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 720px) {
+    .brand-logo {
+        width: 120px;
+    }
+}
