@@ -31,6 +31,7 @@ requests send `Authorization: Token <token>`.
 
 | Method and path (relative to base) | Request | Success |
 | --- | --- | --- |
+| POST /auth/register/ | `{"username":"demo","password":"..."}` | 201 `{"id":1,"username":"demo"}` |
 | POST /auth/login/ | `{"username":"demo","password":"..."}` | 200 `{"token":"..."}` |
 | GET /auth/me/ | — | 200 `{"id":1,"username":"demo"}` |
 | POST /auth/logout/ | — | 204, invalidates the account's current token |
@@ -95,5 +96,12 @@ const journal = await response.json();
 ```
 
 Use a local test account. The frontend needs the Django API URL and the test
-account credentials, never the PostgreSQL password. Signup, transcription,
+account credentials, never the PostgreSQL password. Email verification, password reset, transcription,
 NLP analysis, and RAG are outside the current Django API contract.
+
+### Signup flow
+
+Call `POST /auth/register/` without an Authorization header. Django checks
+password strength and returns only the account ID and username. Call
+`POST /auth/login/` next to obtain a token. Duplicate usernames and invalid
+passwords return 400 with a `username` or `password` field error.

@@ -1,11 +1,18 @@
-from rest_framework import viewsets
+from rest_framework import generics, permissions, viewsets
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
 from .models import JournalEntry
-from .serializers import JournalEntrySerializer
+from .serializers import JournalEntrySerializer, RegistrationSerializer
+
+
+class RegistrationView(generics.CreateAPIView):
+    serializer_class = RegistrationSerializer
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = [AnonRateThrottle]
 
 
 class LoginView(ObtainAuthToken):
