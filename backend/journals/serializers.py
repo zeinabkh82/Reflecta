@@ -1,7 +1,11 @@
+from dataclasses import asdict
+
 from django.contrib.auth import get_user_model, password_validation
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from rest_framework import serializers
+
+from nlp import analyze_journal
 
 from .models import JournalEntry
 
@@ -37,14 +41,19 @@ class RegistrationSerializer(serializers.ModelSerializer):
 
 
 class JournalEntrySerializer(serializers.ModelSerializer):
+    analysis = serializers.SerializerMethodField()
     text = serializers.CharField(max_length=20_000, trim_whitespace=False)
 
     class Meta:
         model = JournalEntry
-        fields = ("id", "text", "created_at", "updated_at")
+        fields = ("id", "text", "created_at", "updated_at", "analysis")
         read_only_fields = ("id", "created_at", "updated_at")
+
+    def get_analysis(self, entry):
+        return asdict(analyze_journal(entry.text))
 
     def validate_text(self, value):
         if not value.strip() or chr(0) in value:
             raise serializers.ValidationError("Enter valid non-empty text.")
         return value
+

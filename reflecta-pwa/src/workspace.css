@@ -1,0 +1,57 @@
+.reflecta { --ink:#242039; --plum:#544195; --line:#dedce7; color:var(--ink); min-height:100vh; background:#f6f5f9; }
+.reflecta button {font-family:inherit}
+.topbar {background:white;border-bottom:1px solid var(--line)}
+.bar-inner,.desk,.reflecta .today-page {width:min(calc(100% - 40px),1024px);margin-inline:auto}
+.bar-inner,.destinations,.account-actions,.desk-heading,.save-row,.pager {display:flex;align-items:center;gap:14px}
+.bar-inner {min-height:72px;gap:clamp(16px,5vw,68px)}
+.wordmark {font: bold 26px Georgia,serif;letter-spacing:-1px;color:#312644;text-decoration:none}
+.wordmark span {color:#977ac3}
+.destinations a,.quiet,.solid {font:inherit;text-decoration:none;cursor:pointer}
+.destinations {align-self:stretch}
+.destinations a {display:grid;place-items:center;min-height:44px;color:#605b70;border-bottom:3px solid transparent;padding:3px 8px 0}
+.destinations a[aria-current=page] {color:var(--plum);border-color:var(--plum);font-weight:bold}
+.account-actions {margin-inline-start:auto;gap:8px;min-width:0}
+.username {max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quiet,.solid {display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;padding:8px 16px}
+.quiet {background:transparent;color:var(--plum);border:1px solid var(--line)}
+.solid {color:white;background:var(--plum);border:1px solid var(--plum)}
+.solid:hover {background:#443377}
+.quiet:hover,.destinations a:hover {background:#f1eef7}
+.reflecta :focus-visible {outline:3px solid #816ac0;outline-offset:3px}
+.reflecta button:disabled {opacity:.55;cursor:default}
+.desk,.reflecta .today-page {padding-block:36px 64px}
+.desk-date {margin:0;color:#685f77;font-size:.88rem}
+.desk-heading {justify-content:space-between;margin:14px 0 30px}
+.desk-heading h1,.reflecta .page-title {font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 16px}
+.desk-heading p {margin:0;color:#605a6b}
+.ledger {display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.7fr);gap:22px;align-items:start}
+.book,.entries {border-radius:16px;padding:clamp(20px,3vw,34px)}
+.book {background:#443465;color:#fff;position:relative;overflow:hidden;border-inline-start:8px solid #34274e;min-height:200px}
+.book-rule {display:block;width:40px;height:3px;background:#d3bee9;margin-bottom:20px}
+.book h2,.entries h2 {margin:0;font-size:1.14rem}
+.book-stat {display:grid;gap:4px;margin-top:30px}
+.book-stat strong {font-size:2.5rem}
+.book-stat span {color:#e5dbed}
+.entries {background:white;border:1px solid var(--line)}
+.entries h2 {padding-bottom:18px;border-bottom:1px solid var(--line)}
+.empty {padding-block:16px;line-height:1.9}
+.empty p,.entry time,.pager {color:#665f75;font-size:.88rem}
+.empty a,.entries a {color:var(--plum)}
+.entry {border-bottom:1px solid var(--line);padding-block:16px}
+.entry summary {cursor:pointer}
+.entry summary span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px}
+.entry p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.entry[open] summary span {display:none}
+.pager,.save-row {margin-top:20px;flex-wrap:wrap}
+.notice {max-width:900px;margin:32px auto;padding:16px}
+.reflecta .register-page {min-height:calc(100dvh - 74px);background:transparent}
+.reflecta .register-card button {background:var(--plum)}
+@media(max-width:640px) {
+  .bar-inner {flex-wrap:wrap;gap:0 12px;padding-top:10px}
+  .destinations {order:3;flex-basis:100%}
+  .ledger {grid-template-columns:1fr}
+  .book {min-height:0}
+  .book-stat {display:flex;align-items:baseline;gap:12px;margin-top:12px}
+  .desk-heading {gap:8px;flex-wrap:wrap}
+  .username {max-width:10ch}
+}

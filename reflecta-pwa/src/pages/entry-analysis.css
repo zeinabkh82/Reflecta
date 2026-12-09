@@ -1,0 +1,16 @@
+.entry-analysis {
+  margin-block: 16px 4px;
+  padding: 14px 18px;
+  background: #f7f5fa;
+  border-inline-start: 3px solid #aa97c5;
+  border-radius: 8px;
+}
+.entry-analysis h3 { margin: 0; font-size: .95rem; }
+.entry-analysis p { margin: 8px 0 0; color: #595365; }
+.entry-analysis ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.entry-analysis li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; line-height: 1.8; margin-block: 6px; }
+.cue-tag { padding: 1px 10px; border-radius: 12px; font-size: .86rem; font-weight: bold; }
+.cue-joy { background: #dfefe1; color: #245033; }
+.cue-worry { background: #f7ecd5; color: #634818; }
+.cue-sadness { background: #e3ebf8; color: #354c71; }
+.cue-anger { background: #f7e1df; color: #733730; }
