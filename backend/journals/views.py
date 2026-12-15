@@ -1,11 +1,12 @@
 from rest_framework import generics, permissions, viewsets
 from rest_framework.authtoken.views import ObtainAuthToken
-from rest_framework.decorators import api_view
+from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
 from .models import JournalEntry
-from .serializers import JournalEntrySerializer, RegistrationSerializer
+from .retrieval import retrieve_journals
+from .serializers import JournalEntrySerializer, JournalSearchSerializer, RegistrationSerializer
 
 
 class RegistrationView(generics.CreateAPIView):
@@ -38,3 +39,10 @@ class JournalEntryViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+    @action(detail=False, methods=["post"], throttle_classes=[UserRateThrottle])
+    def search(self, request):
+        serializer = JournalSearchSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        results = retrieve_journals(serializer.validated_data["query"], self.get_queryset())
+        return Response({"results": results})

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import EntryAnalysis from './EntryAnalysis.jsx'
+import JournalSearch from './JournalSearch.jsx'
 import { getToken } from '../auth.js'
 
 const number = new Intl.NumberFormat('fa-IR')
@@ -43,6 +44,7 @@ export default function Dashboard({ user }) {
         <div className="book-stat"><strong>{data ? number.format(data.count) : '—'}</strong><span>یادداشت ثبت‌شده</span></div>
       </aside>
       <section className="entries" aria-labelledby="archive-title">
+        <JournalSearch />
         <h2 id="archive-title">یادداشت‌های من</h2>
         {error ? <div role="alert">{error} <button className="quiet" onClick={() => setRetry(retry + 1)}>تلاش مجدد</button> <a href="/login">ورود</a></div> :
           !data ? <p role="status">در حال دریافت یادداشت‌ها…</p> :

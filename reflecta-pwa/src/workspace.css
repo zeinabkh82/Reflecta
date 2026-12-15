@@ -34,6 +34,10 @@
 .book-stat span {color:#e5dbed}
 .entries {background:white;border:1px solid var(--line)}
 .entries h2 {padding-bottom:18px;border-bottom:1px solid var(--line)}
+.journal-search {margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.journal-search form {display:grid;gap:8px;margin-top:16px}
+.journal-search-controls {display:flex;flex-wrap:wrap;gap:8px}
+.journal-search-controls input {flex:1 1 180px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
 .empty {padding-block:16px;line-height:1.9}
 .empty p,.entry time,.pager {color:#665f75;font-size:.88rem}
 .empty a,.entries a {color:var(--plum)}

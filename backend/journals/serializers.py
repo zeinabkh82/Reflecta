@@ -40,6 +40,10 @@ class RegistrationSerializer(serializers.ModelSerializer):
             raise
 
 
+class JournalSearchSerializer(serializers.Serializer):
+    query = serializers.CharField(max_length=500)
+
+
 class JournalEntrySerializer(serializers.ModelSerializer):
     analysis = serializers.SerializerMethodField()
     text = serializers.CharField(max_length=20_000, trim_whitespace=False)
