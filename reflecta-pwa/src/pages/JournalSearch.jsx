@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { getToken } from '../auth.js'
 
 const date = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' })
@@ -15,6 +15,7 @@ async function journalRequest(path, options = {}) {
 }
 
 function JournalSearchResult({ result }) {
+  const textId = useId()
   const [entry, setEntry] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -37,10 +38,13 @@ function JournalSearchResult({ result }) {
 
   return <article className="entry">
     <time dateTime={result.source.date}>{date.format(new Date(result.source.date))}</time>
-    <p dir="auto">{entry ? entry.text : result.text}</p>
-    <button type="button" className="quiet" disabled={loading} onClick={openEntry}>
-      {loading ? 'در حال دریافت…' : entry ? 'نمایش بخش مرتبط' : 'دیدن کل یادداشت'}
-    </button>
+    <p id={textId} dir="auto">{entry ? entry.text : result.text}</p>
+    {result.has_more !== false && (
+      <button type="button" className="quiet" disabled={loading} onClick={openEntry}
+        aria-expanded={Boolean(entry)} aria-controls={textId}>
+        {loading ? 'در حال دریافت…' : entry ? 'نمایش بخش مرتبط' : 'دیدن کل یادداشت'}
+      </button>
+    )}
     {error && <p role="alert">{error}</p>}
   </article>
 }
