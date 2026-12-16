@@ -1,0 +1,56 @@
+import re
+import unittest
+from datetime import datetime, timezone
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from . import retrieval
+
+
+class ExcerptTests(unittest.TestCase):
+    def test_literal_matches_preserve_original_spelling(self):
+        for query, text, expected in [
+            ("نگران", "من نگرانم. الان دارم درس می‌خوانم.", "من نگرانم."),
+            ("كتاب", "صبح شد؟کتاب خواندم.", "کتاب خواندم."),
+            ("می روم", "بیدار شدم.\nبه دانشگاه می‌روم.", "به دانشگاه می‌روم."),
+            ("TRAIN", "We went home. My train was late!", "My train was late!"),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(retrieval._excerpt(query, text, text), expected)
+
+    def test_long_dictation(self):
+        text = "صبح " * 85 + "مسیر کوهستان " + "عصر " * 90
+        excerpt = retrieval._excerpt("مسیر کوهستان", text[:200], text)
+        self.assertIn("مسیر کوهستان", excerpt)
+        self.assertIn(excerpt, text)
+        self.assertLessEqual(len(excerpt), 240)
+
+    def test_no_spaces(self):
+        parts = list(retrieval._preview_parts("الف" * 1000))
+        self.assertTrue(all(0 < len(part) <= 240 for part in parts))
+
+    @patch.object(retrieval, "search")
+    def test_semantic_selection_and_repeated_keywords(self, search):
+        def rank(query, candidates, top_k):
+            return [SimpleNamespace(passage=candidates[-1])]
+        search.side_effect = rank
+        text = "امروز به سفر رفتم. سفر با قطار راحت بود."
+        for query in ("سفر", "وسیله رفت و آمد"):
+            self.assertEqual(retrieval._excerpt(query, text, text), "سفر با قطار راحت بود.")
+
+    @patch.object(retrieval, "search")
+    @patch.object(retrieval, "get_model")
+    def test_toggle_only_when_more_text_exists(self, model, search):
+        def tokenize(text, **kwargs):
+            return {"offset_mapping": [m.span() for m in re.finditer(r"\S+", text)]}
+        model.return_value.tokenizer = tokenize
+        search.side_effect = lambda query, passages, top_k: [
+            SimpleNamespace(passage=p) for p in passages
+        ]
+        entries = [
+            SimpleNamespace(pk=i, created_at=datetime.now(timezone.utc), text=text)
+            for i, text in enumerate(["  ", "باران آمد.", "باران آمد. خانه ماندم."])
+        ]
+        results = retrieval.retrieve_journals("باران", entries)
+        self.assertEqual([r["has_more"] for r in results], [False, True])
+        self.assertEqual([r["source"]["entry_id"] for r in results], [1, 2])
