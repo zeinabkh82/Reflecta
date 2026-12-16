@@ -6,26 +6,41 @@ PASSAGE_TOKENS = 384
 OVERLAP_TOKENS = 32
 
 
-_SENTENCE_BREAK = re.compile(r"(?<=[.!?؟؛…])\s+|[\r\n]+")
-_PERSIAN_LETTERS = str.maketrans({"ي": "ی", "ك": "ک", "ى": "ی"})
+_SENTENCE_BREAK = re.compile(r"[\r\n]+|(?<=[.!?؟؛…])\s+|(?<=[!?؟؛…])(?=\w)")
+_PERSIAN_LETTERS = str.maketrans({"ي": "ی", "ك": "ک", "ى": "ی", "\u200c": " "})
+_MAX_PREVIEW = 240
 
 
 def _normalize(text):
     return " ".join(text.translate(_PERSIAN_LETTERS).casefold().split())
 
 
-def _excerpt(query, text):
-    sentences = [part.strip() for part in _SENTENCE_BREAK.split(text) if part.strip()]
-    if len(sentences) < 2:
-        return text
+def _preview_parts(text):
+    """Keep short sentences intact and split long dictation into overlapping excerpts."""
+    for sentence in _SENTENCE_BREAK.split(text):
+        sentence = sentence.strip()
+        while len(sentence) > _MAX_PREVIEW:
+            end = sentence.rfind(" ", _MAX_PREVIEW // 2, _MAX_PREVIEW + 1)
+            if end == -1:
+                end = _MAX_PREVIEW
+            yield sentence[:end].rstrip()
+            # Preserve context for phrases that span two windows.
+            start = sentence.rfind(" ", end - 60, end - 1)
+            next_start = start + 1 if start >= 0 else end - 40
+            sentence = sentence[next_start:].lstrip()
+        if sentence:
+            yield sentence
 
+
+def _excerpt(query, passage, full_text):
     phrase = _normalize(query)
-    matches = [s for s in sentences if phrase in _normalize(s)]
-    if len(matches) == 1:
-        return matches[0]
+    # A literal occurrence may be outside the highest-ranked 384-token window.
+    matches = [part for part in _preview_parts(full_text) if phrase in _normalize(part)]
+    parts = list(dict.fromkeys(matches or _preview_parts(passage)))
+    if len(parts) == 1:
+        return parts[0]
 
-    # Reuse the same multilingual model for paraphrases and ambiguous matches.
-    candidates = [Passage(str(i), s) for i, s in enumerate(matches or sentences)]
+    candidates = [Passage(str(i), part) for i, part in enumerate(parts)]
     return search(query, candidates, top_k=1)[0].passage.text
 
 
@@ -67,7 +82,7 @@ def retrieve_journals(query, entries, *, top_k=3):
         if entry_id in seen:
             continue
         seen.add(entry_id)
-        excerpt = _excerpt(query, passage.text)
+        excerpt = _excerpt(query, passage.text, full_texts[entry_id])
         results.append({
             "id": passage.id,
             "text": excerpt,
