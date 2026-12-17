@@ -45,7 +45,7 @@ class ExcerptTests(unittest.TestCase):
             return {"offset_mapping": [m.span() for m in re.finditer(r"\S+", text)]}
         model.return_value.tokenizer = tokenize
         search.side_effect = lambda query, passages, top_k: [
-            SimpleNamespace(passage=p) for p in passages
+            SimpleNamespace(passage=p, score=0.9) for p in passages
         ]
         entries = [
             SimpleNamespace(pk=i, created_at=datetime.now(timezone.utc), text=text)
@@ -54,3 +54,31 @@ class ExcerptTests(unittest.TestCase):
         results = retrieval.retrieve_journals("باران", entries)
         self.assertEqual([r["has_more"] for r in results], [False, True])
         self.assertEqual([r["source"]["entry_id"] for r in results], [1, 2])
+
+    @patch.object(retrieval, "search")
+    @patch.object(retrieval, "get_model")
+    def test_filter_ranked_results(self, model, search):
+        def tokenize(text, **kwargs):
+            return {"offset_mapping": [(0, len(text))]}
+
+        model.return_value.tokenizer = tokenize
+        entries = [
+            SimpleNamespace(pk=i, created_at=datetime.now(timezone.utc), text=text)
+            for i, text in enumerate(["ارائه داشتم.", "فیلم دیدم.", "خوابیدم."])
+        ]
+        for query, scores, expected in [
+            ("«سخنرانی»", [0.83, 0.81, 0.79], [0]),
+            ("تعطیلات", [0.77, 0.75, 0.73], []),
+            ("فعالیت", [0.89, 0.88, 0.85], [0, 1]),
+            ("«فیلم»", [0.78, 0.76, 0.71], [1]),
+            ("ورزش", [0.86, 0.85, 0.85], [0, 1, 2]),
+        ]:
+            with self.subTest(query=query, scores=scores):
+                search.return_value = [
+                    SimpleNamespace(passage=retrieval.Passage(f"journal:{i}:0", entry.text),
+                                    score=scores[i])
+                    for i, entry in enumerate(entries)
+                ]
+                results = retrieval.retrieve_journals(query, entries)
+                self.assertEqual([r["source"]["entry_id"] for r in results], expected)
+                self.assertEqual(search.call_args.args[0], query.strip("«»"))
