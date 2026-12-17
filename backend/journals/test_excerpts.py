@@ -82,3 +82,29 @@ class ExcerptTests(unittest.TestCase):
                 results = retrieval.retrieve_journals(query, entries)
                 self.assertEqual([r["source"]["entry_id"] for r in results], expected)
                 self.assertEqual(search.call_args.args[0], query.strip("«»"))
+
+    def test_time_and_topic_outweigh_shared_word(self):
+        for query, text, expected in [
+            ("چرا تا دیروقت بیدار ماندم؟",
+             "صبح با صدای گوشی بیدار شدم. دیشب تا ساعت سه بیدار بودم و روی پروژه کار کردم.",
+             "دیشب تا ساعت سه بیدار بودم و روی پروژه کار کردم."),
+            ("چرا تا دیر وقت کار کردم؟",
+             "صبح کار کردم. دیشب تا ۲ کار کردم. چون گزارش عقب افتاده بود. سپس خوابیدم.",
+             "دیشب تا ۲ کار کردم. چون گزارش عقب افتاده بود."),
+            ("صبح کجا رفتم؟", "عصر به خانه رفتم. صبح به کتابخانه رفتم.",
+             "صبح به کتابخانه رفتم."),
+            ("چرا عصر ورزش کردم؟", "صبح ورزش کردم. عصر هوا خوب بود. عصر ورزش کردم.",
+             "عصر ورزش کردم."),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(retrieval._excerpt(query, text, text), expected)
+
+    def test_why_includes_original_following_explanation(self):
+        text = "قرار را لغو کردم.\nچون اتوبوس نیامد. بعد به خانه رفتم."
+        self.assertEqual(retrieval._excerpt("چرا قرار را لغو کردم؟", "قرار را لغو کردم.", text),
+                         "قرار را لغو کردم.\nچون اتوبوس نیامد.")
+        self.assertEqual(retrieval._excerpt("قرار", "قرار را لغو کردم.", text), "قرار را لغو کردم.")
+
+    def test_time_alone_does_not_exclude_semantic_results(self):
+        parts = ["صبح هوا سرد بود.", "در مسیر برگشت خیلی خسته بودم."]
+        self.assertEqual(retrieval._time_candidates("صبح چرا انرژی نداشتم؟", parts), parts)
