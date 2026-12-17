@@ -37,16 +37,71 @@ def _preview_parts(text):
             yield sentence
 
 
+_WHY = re.compile(r"(?:^|\s)(?:چرا|به چه دلیل|علت|دلیل|چه چیزی باعث|why)\b")
+_REASON = re.compile(r"^(?:چون|زیرا|به خاطر|به دلیل|برای این ?که|آخه|because)\b")
+_LATE = r"\b(?:دیر ?وقت|نیمه شب|نصف شب|آخر شب|تا صبح)\b"
+_EARLY_HOUR = r"\bتا (?:ساعت )?(?:[۰0]?[۱-۶1-6]|یک|دو|سه|چهار|پنج|شش)\b"
+_TIME_CUES = (
+    re.compile(rf"{_LATE}|\b(?:دیشب|شب)\b.*?{_EARLY_HOUR}|{_EARLY_HOUR} (?:صبح|بامداد)\b"),
+    re.compile(r"\b(?:صبح|بامداد|سحر|صبحگاه)\b"),
+    re.compile(r"\b(?:عصر|بعد از ظهر|بعدازظهر)\b"),
+    re.compile(r"\b(?:دیروز|دیشب)\b"),
+    re.compile(r"\b(?:امروز|امشب)\b"),
+)
+_QUESTION_WORDS = set(
+    "چرا چه چیزی کدام وقتی زمانی چگونه برای درباره علت دلیل باعث بود بودم شدم کردم داشتم ماندم موندم".split()
+)
+
+
+def _time_candidates(query, parts, full_text=None):
+    """Narrow only when a time cue and a topical word co-occur."""
+    cues = [cue for cue in _TIME_CUES if cue.search(query)]
+    if not cues:
+        return parts
+    topic_text = query
+    for cue in cues:
+        topic_text = cue.sub(" ", topic_text)
+    topics = set(re.findall(r"\w{3,}", topic_text)) - _QUESTION_WORDS
+    if not topics:
+        return parts
+    preferred = []
+    candidates = _preview_parts(full_text) if full_text else parts
+    for part in candidates:
+        normalized = _normalize(part)
+        words = re.findall(r"\w+", normalized)
+        if topics.intersection(words) and all(cue.search(normalized) for cue in cues):
+            preferred.append(part)
+    return list(dict.fromkeys(preferred)) or parts
+
+
+def _with_reason(query, selected, text):
+    if not _WHY.search(query):
+        return selected
+    start = text.find(selected)
+    if start < 0 or text.count(selected) > 1:
+        return selected
+    rest = text[start + len(selected):]
+    following = next(_preview_parts(rest), "")
+    if following and _REASON.search(_normalize(following)):
+        end = start + len(selected) + rest.index(following) + len(following)
+        if end - start <= _MAX_PREVIEW:
+            return text[start:end]
+    return selected
+
+
 def _excerpt(query, passage, full_text):
     phrase = _normalize(query)
     # A literal occurrence may be outside the highest-ranked 384-token window.
     matches = [part for part in _preview_parts(full_text) if phrase in _normalize(part)]
     parts = list(dict.fromkeys(matches or _preview_parts(passage)))
+    if not matches:
+        parts = _time_candidates(phrase, parts, full_text)
     if len(parts) == 1:
-        return parts[0]
-
-    candidates = [Passage(str(i), part) for i, part in enumerate(parts)]
-    return search(query, candidates, top_k=1)[0].passage.text
+        selected = parts[0]
+    else:
+        candidates = [Passage(str(i), part) for i, part in enumerate(parts)]
+        selected = search(query, candidates, top_k=1)[0].passage.text
+    return _with_reason(phrase, selected, full_text)
 
 
 def retrieve_journals(query, entries, *, top_k=3):
