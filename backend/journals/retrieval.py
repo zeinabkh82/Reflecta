@@ -5,6 +5,11 @@ from rag.embeddings import Passage, get_model, search
 PASSAGE_TOKENS = 384
 OVERLAP_TOKENS = 32
 
+# Initial cosine cutoffs for multilingual-e5-small, not probabilities.
+_MIN_SIMILARITY = 0.80
+_MIN_ADDITIONAL_SIMILARITY = 0.84
+_MAX_SCORE_GAP = 0.02
+
 
 _SENTENCE_BREAK = re.compile(r"[\r\n]+|(?<=[.!?؟؛…])\s+|(?<=[!?؟؛…])(?=\w)")
 _PERSIAN_LETTERS = str.maketrans({"ي": "ی", "ك": "ک", "ى": "ی", "\u200c": " "})
@@ -46,6 +51,10 @@ def _excerpt(query, passage, full_text):
 
 def retrieve_journals(query, entries, *, top_k=3):
     """Return the best matching passage per journal in an owner-filtered queryset."""
+    query = query.strip().strip('«»"“”').strip()
+    phrase = _normalize(query)
+    if not phrase or top_k <= 0:
+        return []
     passages = []
     sources = {}
     full_texts = {}
@@ -73,15 +82,28 @@ def retrieve_journals(query, entries, *, top_k=3):
 
     if not passages:
         return []
+    ranked = search(query, passages, top_k=len(passages))
+    literal_ids = {
+        pk for pk, text in full_texts.items() if phrase in _normalize(text)
+    }
+    # Keep the best window per journal, prioritizing direct matches.
+    best = {}
+    for match in ranked:
+        pk = sources[match.passage.id]["entry_id"]
+        best.setdefault(pk, match)
+
     results = []
-    seen = set()
-    for match in search(query, passages, top_k=len(passages)):
+    best_score = ranked[0].score
+    for entry_id in sorted(best, key=lambda pk: pk not in literal_ids):
+        match = best[entry_id]
+        if entry_id not in literal_ids:
+            cutoff = _MIN_SIMILARITY
+            if results:
+                cutoff = max(_MIN_ADDITIONAL_SIMILARITY, best_score - _MAX_SCORE_GAP)
+            if match.score < cutoff:
+                continue
         passage = match.passage
         source = sources[passage.id]
-        entry_id = source["entry_id"]
-        if entry_id in seen:
-            continue
-        seen.add(entry_id)
         excerpt = _excerpt(query, passage.text, full_texts[entry_id])
         results.append({
             "id": passage.id,
