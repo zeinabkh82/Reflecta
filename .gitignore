@@ -28,3 +28,14 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Reflecta Companion generated files
+/knowledge/documents/
+/knowledge/processed/
+/knowledge/review/
+/knowledge/metadata/*.html
+/knowledge/metadata/*.json
+/reflecta_articles.zip
+/$env
+/powershell
+/git
