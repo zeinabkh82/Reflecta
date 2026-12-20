@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-5207089ea47a",
+  "title": "ذهن آگاهی (Mindfulness) چیست؟ ۱۶ تکنیک‌ و تمرین مایندفولنس",
+  "language": "fa",
+  "text_sha256": "52273509c1dc9a2cf6e0c3dd11d26eadc92ea74ede1b03f0a943dc8cb5579d7d",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/mindfulness/"
+  },
+  "classification": {
+    "category": "خلق و هیجان",
+    "topic": "ذهن‌آگاهی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

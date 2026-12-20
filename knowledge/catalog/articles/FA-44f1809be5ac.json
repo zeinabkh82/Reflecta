@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-44f1809be5ac",
+  "title": "کنترل خشم – ۱۰ راهکار عملی برای غلبه بر خشم",
+  "language": "fa",
+  "text_sha256": "f29585f22c60c071786791e6435fb17da5b8d66b0a3ead9a86298ee13cb27564",
+  "source": {
+    "type": "web",
+    "url": "https://bookapo.com/mag/lifestyle/how-to-deal-with-anger/"
+  },
+  "classification": {
+    "category": "خلق و هیجان",
+    "topic": "مدیریت خشم",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

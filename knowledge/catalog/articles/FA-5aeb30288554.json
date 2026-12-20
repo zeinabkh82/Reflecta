@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-5aeb30288554",
+  "title": "دیسیپلین چیست؟ انواع + [دیسیپلین شخصی، رفتاری و کاری]",
+  "language": "fa",
+  "text_sha256": "b46f414e3caacf4aa324ba8e8b505dcc7a6a31fb6ea9d757e927504d11872fbf",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/discipline/"
+  },
+  "classification": {
+    "category": "کار و عادت‌ها",
+    "topic": "انضباط شخصی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

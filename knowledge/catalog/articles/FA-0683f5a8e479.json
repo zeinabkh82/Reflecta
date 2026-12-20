@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-0683f5a8e479",
+  "title": "تاثیر تروما در روابط عاطفی",
+  "language": "fa",
+  "text_sha256": "41d1a0cb1fbc4fba166cd2c39e3b3c152e6ba1dcd788d1480a94bc66341b8b90",
+  "source": {
+    "type": "web",
+    "url": "https://ravanroshd.com/article/how-trauma-impacts-relationships"
+  },
+  "classification": {
+    "category": "روابط",
+    "topic": "تروما و روابط عاطفی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

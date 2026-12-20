@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "language", "text_sha256", "source", "classification", "enrichment", "review", "extensions"],
+  "$defs": {
+    "label": {"type": "string", "pattern": "\\S"},
+    "labels": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/label"}}
+  },
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "id": {"type": "string", "pattern": "^FA-[0-9a-f]{12}$"},
+    "title": {"$ref": "#/$defs/label"},
+    "language": {"const": "fa"},
+    "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url"],
+      "properties": {
+        "type": {"enum": ["web", "manual"]},
+        "url": {"$ref": "#/$defs/label"},
+        "publisher": {"$ref": "#/$defs/label"}
+      },
+      "if": {"properties": {"type": {"const": "manual"}}},
+      "then": {"properties": {"url": {"pattern": "^manual:[a-z0-9][a-z0-9_-]{0,79}$"}}},
+      "else": {"properties": {"url": {"pattern": "^https?://[^/\\s]+[^\\s]*$"}}}
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "topic", "tags", "related_emotions", "related_topics"],
+      "properties": {
+        "category": {"$ref": "#/$defs/label"},
+        "topic": {"$ref": "#/$defs/label"},
+        "tags": {"$ref": "#/$defs/labels"},
+        "related_emotions": {
+          "type": "array", "uniqueItems": true,
+          "items": {"enum": ["joy", "sadness", "worry", "anger"]}
+        },
+        "related_topics": {"$ref": "#/$defs/labels"}
+      }
+    },
+    "enrichment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "keywords", "exercises", "writing_prompts"],
+      "properties": {
+        "summary": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+        "keywords": {"$ref": "#/$defs/labels"},
+        "exercises": {"$ref": "#/$defs/labels"},
+        "writing_prompts": {"$ref": "#/$defs/labels"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "notes"],
+      "properties": {
+        "status": {"enum": ["pending_review", "needs_edit", "approved", "rejected"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "extensions": {"type": "object"}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-f1b9c22d3b6c",
+  "title": "استرس صبحگاهی چیست؟ علت، علائم و ۹ روش درمان و کنترل آن",
+  "language": "fa",
+  "text_sha256": "8d0be95d974ef70aa7cf23c9df7fdb52248a1695ddf1d4b578b083cad7666088",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/morning-anxiety/"
+  },
+  "classification": {
+    "category": "استرس و اضطراب",
+    "topic": "اضطراب صبحگاهی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

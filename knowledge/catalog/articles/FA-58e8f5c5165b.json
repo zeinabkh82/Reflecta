@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-58e8f5c5165b",
+  "title": "مراحل پنج‌گانه‌ی سوگواری؛ چطور با سوگ و غم فقدان کنار بیاییم؟",
+  "language": "fa",
+  "text_sha256": "2013694150810bec0a08d539718a08b6754c595802137dcdd6bacf1779fb6e09",
+  "source": {
+    "type": "web",
+    "url": "https://www.digikala.com/mag/five-stages-of-grief/"
+  },
+  "classification": {
+    "category": "سوگ و فقدان",
+    "topic": "تجربه سوگ",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

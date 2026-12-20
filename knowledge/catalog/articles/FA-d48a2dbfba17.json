@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-d48a2dbfba17",
+  "title": "گسلایت چیست؟ بررسی نشانه‌ها، اثرات و روش‌های مقابله مؤثر",
+  "language": "fa",
+  "text_sha256": "2ada6c2f861c83c4af99f50dd906952adc258bee723fcb8b90d4df48818f9130",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/gaslight/"
+  },
+  "classification": {
+    "category": "روابط",
+    "topic": "گسلایتینگ",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

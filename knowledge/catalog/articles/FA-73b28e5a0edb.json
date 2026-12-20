@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-73b28e5a0edb",
+  "title": "اضطراب اجتماعی چیست؟ دلایل، علائم و روش‌های غلبه بر ترس از قضاوت",
+  "language": "fa",
+  "text_sha256": "1955e4d13406f36706c533d1a5aa15cdadf441fcb3eb8223c945e5ff2dd3fdbd",
+  "source": {
+    "type": "web",
+    "url": "https://blog.drsaina.com/mental-health/social-anxiety-disorder/"
+  },
+  "classification": {
+    "category": "استرس و اضطراب",
+    "topic": "اضطراب اجتماعی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

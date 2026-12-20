@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-ebe119a24009",
+  "title": "معده درد عصبی چیست و روانشناسی چه کمکی به درمان آن می‌کند؟",
+  "language": "fa",
+  "text_sha256": "61b60a18015a6b5d89f48d06d33b54647eeedd9d4641b23c0b2e537abf85ad4f",
+  "source": {
+    "type": "web",
+    "url": "https://snapp.doctor/blog/nervous-stomach/"
+  },
+  "classification": {
+    "category": "خواب و سلامت جسم",
+    "topic": "استرس و علائم گوارشی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

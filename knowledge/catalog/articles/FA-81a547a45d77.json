@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-81a547a45d77",
+  "title": "چگونه با مرگ عزیزان کنار بیاییم",
+  "language": "fa",
+  "text_sha256": "bb60ec2c07db541bce20a50c41ef02af753096faafdf10962edf4874f64b113c",
+  "source": {
+    "type": "web",
+    "url": "https://mag.30book.com/article/1046/چگونه-سوگواری-کنیم"
+  },
+  "classification": {
+    "category": "سوگ و فقدان",
+    "topic": "کنار آمدن با فقدان",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-c7a6d2db84d6",
+  "title": "صدای جنگ در بدن زنان؛ گزارشی از روایت کاربران ایمپو",
+  "language": "fa",
+  "text_sha256": "362f191a359cce9d17413b26e495ded20866bcd7699ca64bdab1720e39655519",
+  "source": {
+    "type": "web",
+    "url": "https://impo.app/war-report?currentCategory=psychology"
+  },
+  "classification": {
+    "category": "جنگ و ناامنی",
+    "topic": "گزارش تجربه زنان در جنگ",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

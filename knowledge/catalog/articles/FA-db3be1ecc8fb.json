@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-db3be1ecc8fb",
+  "title": "افسردگی چیست؟ از علائم و نشانه‌ها تا روش‌های درمان آن!",
+  "language": "fa",
+  "text_sha256": "89c0e5a659a906ee6a0aa322ce4e157f5e78be15008c7196f523e18928b7791a",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/depression-signs/"
+  },
+  "classification": {
+    "category": "خلق و هیجان",
+    "topic": "افسردگی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

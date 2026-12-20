@@ -6,6 +6,11 @@ from collections import Counter
 from pathlib import Path
 from rag.embeddings import MAX_TOKENS, MODEL_NAME, MODEL_REVISION, get_model
 
+if __package__:
+    from .catalog_io import Catalog, document, source_rows
+else:
+    from catalog_io import Catalog, document, source_rows
+
 ROOT = Path(__file__).resolve().parent
 LIMIT = min(320, MAX_TOKENS)
 
@@ -37,11 +42,14 @@ def pieces(text, count):
         yield text
 
 def build(root, count):
-    src = root/'processed'/'clean_v1'
+    catalog = Catalog(root)
     meta = root/'metadata'
     topics = read(meta/'topics.suggested.json')
-    decisions = read(meta/'pilot_review.json')
-    allowed = {r['id'] for r in read(src/'manifest.json')['records'] if r['status']=='REVIEW'}
+    pilot = meta / 'pilot_review.json'
+    if not pilot.exists() and any(not t['url'].startswith('manual:') for t in topics):
+        raise ValueError('Missing pilot decisions. Run python -m knowledge.review_pilot')
+    decisions = read(pilot) if pilot.exists() else {}
+    allowed = {r['id'] for r in source_rows(catalog)}
     if len(topics)!=len(allowed) or {t['id'] for t in topics}!=allowed or not set(decisions)<=allowed:
         raise ValueError('Check topics, manifest and review IDs')
     chunks, excluded = [], {}
@@ -49,7 +57,11 @@ def build(root, count):
         uid = topic['id']
         if not re.fullmatch('FA-[0-9a-f]{12}', uid):
             raise ValueError(uid)
-        d = read(src/(uid+'.json'))
+        d = document(root, topic)
+        if uid in catalog.articles:
+            classification = catalog.check_document(d)['classification']
+            if any(topic[key] != classification[key] for key in ('category', 'topic')):
+                raise ValueError('Run knowledge.categorize_articles again: ' + uid)
         sha = digest(d['text'])
         if sha!=topic['text_sha256'] or d['id']!=uid or d['url']!=topic['url']:
             raise ValueError('Article changed: '+uid)

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-60a865ef94c8",
+  "title": "استرس چیست و راه های مقابله با آن کدامند؟ (راهنمای جامع)",
+  "language": "fa",
+  "text_sha256": "ee0a53672ee27738a8f2f9d05237724c4bd7d23825bfc3602b2f43f32ff0e11f",
+  "source": {
+    "type": "web",
+    "url": "https://karboom.io/mag/articles/شناخت-استرس"
+  },
+  "classification": {
+    "category": "استرس و اضطراب",
+    "topic": "شناخت استرس",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

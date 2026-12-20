@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-9fb14071acb1",
+  "title": "درمان استرس فکری؛ ۵ تکنیک روانشناسی + ۶ درمان با طب سنتی",
+  "language": "fa",
+  "text_sha256": "1bda1f910e3ea21f3a57dd80757260eb3beed39baa69ff1fefcd5458a337ccc5",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/mental-stress-treatment/"
+  },
+  "classification": {
+    "category": "استرس و اضطراب",
+    "topic": "فشار فکری",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

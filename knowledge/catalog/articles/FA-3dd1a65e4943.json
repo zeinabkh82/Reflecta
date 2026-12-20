@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-3dd1a65e4943",
+  "title": "فرسودگی شغلی چیست؟ نشانه‌ها، راه‌های درمان و عوامل ایجاد آن",
+  "language": "fa",
+  "text_sha256": "7401d2b343b7cb039b61b7fb9288f14a3a594f5dc2c55df3a700e3447372bca5",
+  "source": {
+    "type": "web",
+    "url": "https://karboom.io/mag/articles/فرسودگی-شغلی"
+  },
+  "classification": {
+    "category": "کار و عادت‌ها",
+    "topic": "فرسودگی شغلی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

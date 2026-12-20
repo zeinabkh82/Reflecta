@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-74493cad2ba7",
+  "title": "تحمل پریشانی چیست و چگونه احساسات شدید را کنترل کنیم؟",
+  "language": "fa",
+  "text_sha256": "868678dd38593d0a23cd08798a71ac778ccd8fed935a26eb1ff922f11fef63f1",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/distress-tolerance/"
+  },
+  "classification": {
+    "category": "خلق و هیجان",
+    "topic": "تحمل پریشانی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

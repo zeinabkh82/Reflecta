@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-8fee6b86d59e",
+  "title": "روانشناسی ناامیدی: چرا گاهی زندگی بی‌‌معنی به نظر می‌رسد؟",
+  "language": "fa",
+  "text_sha256": "6185efa68d2f19ce2baa12f377217a71d3db61a940fd978841150fe1aacd8985",
+  "source": {
+    "type": "web",
+    "url": "https://esanj.ir/mag/psychology-hopelessness"
+  },
+  "classification": {
+    "category": "خلق و هیجان",
+    "topic": "ناامیدی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

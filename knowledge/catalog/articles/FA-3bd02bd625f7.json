@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-3bd02bd625f7",
+  "title": "۷ راهکار برای اینکه با استرس مالی راحت‌تر کنار بیایید",
+  "language": "fa",
+  "text_sha256": "f560d8deb477832874f5bcfd6116e7dc9e788b896d1876c0c08ad73203e71388",
+  "source": {
+    "type": "web",
+    "url": "https://www.digikala.com/mag/financial-stress/"
+  },
+  "classification": {
+    "category": "فشار اقتصادی",
+    "topic": "استرس مالی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

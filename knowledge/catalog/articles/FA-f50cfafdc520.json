@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-f50cfafdc520",
+  "title": "رابطه تاکسیک چیست؟ [۱۲ نشانه جدی + روش‌های خارج شدن]",
+  "language": "fa",
+  "text_sha256": "b64945b7bc973d0441cf254c515d0ddbb66f364182fec7b4a98b50343a4b5d9b",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/toxic-relationship/"
+  },
+  "classification": {
+    "category": "روابط",
+    "topic": "رابطه آسیب‌زا",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

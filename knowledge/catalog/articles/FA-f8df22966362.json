@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-f8df22966362",
+  "title": "اضطراب شبانه چیست؟ از علت استرس شبانه تا درمان خانگی",
+  "language": "fa",
+  "text_sha256": "a43cd4acfc92b0d249a9846445767fb9c0d1735d76934a8ed2af0db83ac83f0a",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/anxiety-at-night/"
+  },
+  "classification": {
+    "category": "استرس و اضطراب",
+    "topic": "اضطراب شبانه",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

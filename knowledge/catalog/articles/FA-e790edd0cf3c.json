@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-e790edd0cf3c",
+  "title": "استرس ناشی از تورم و گرانی | چگونه فشار اقتصادی بر ذهن و روان ما اثر می‌گذارد؟",
+  "language": "fa",
+  "text_sha256": "f3607689574d5458e5abc7241fae608cde8463d30c5a2eda830db44304646c19",
+  "source": {
+    "type": "web",
+    "url": "https://atiehclinic.com/stress-caused-by-inflation-and-rising-prices/"
+  },
+  "classification": {
+    "category": "فشار اقتصادی",
+    "topic": "تورم و گرانی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

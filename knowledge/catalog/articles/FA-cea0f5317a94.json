@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-cea0f5317a94",
+  "title": "وضعیت امنیت روانی ایرانیان پس از جنگ ۱۲ و ۴۰روزه؛ جامعه‌ای که هنوز از جنگ خارج نشده است",
+  "language": "fa",
+  "text_sha256": "e16963512e937ac2a0529daa9b58de95121b6c93b3b7253ae9adb87842ba520d",
+  "source": {
+    "type": "web",
+    "url": "https://isdsac.ir/blog/2026/08/15/وضعیت-امنیت-روانی-ایرانیان-پس-از-جنگ-۱۲/"
+  },
+  "classification": {
+    "category": "جنگ و ناامنی",
+    "topic": "امنیت روانی پس از جنگ",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-697aaa57e85d",
+  "title": "درمان خستگی مزمن چگونه است؟ | معرفی 8 روش درمان",
+  "language": "fa",
+  "text_sha256": "991bdf73020eb912024cf241b58c8db7554df941025129e33fb5de2882c59684",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/chronic-fatigue-treatment/"
+  },
+  "classification": {
+    "category": "خواب و سلامت جسم",
+    "topic": "خستگی مزمن",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

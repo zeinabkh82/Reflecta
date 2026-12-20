@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-ec764f9dbff2",
+  "title": "خود کم بینی چیست و چطور می توان با آن مبارزه کرد؟",
+  "language": "fa",
+  "text_sha256": "2d9f0c447a52d5f9b9ce376fa5f2ca1befe56c397ac280836229536ff01bddce",
+  "source": {
+    "type": "web",
+    "url": "https://simiaroom.com/blog/خود-کم-بینی/"
+  },
+  "classification": {
+    "category": "خودارزیابی",
+    "topic": "خودکم‌بینی و مقایسه",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

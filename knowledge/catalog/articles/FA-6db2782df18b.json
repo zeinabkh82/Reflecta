@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-6db2782df18b",
+  "title": "نشخوار فکری (Overthinking) چیست: علت، نشانه‌ها و روش‌های کنترل ذهن",
+  "language": "fa",
+  "text_sha256": "0125ac950a7472b6f39c46d5b310c8c8ab8644f023f5d1e2cafb5bb90551bac3",
+  "source": {
+    "type": "web",
+    "url": "https://atiehclinic.com/overthinking/"
+  },
+  "classification": {
+    "category": "استرس و اضطراب",
+    "topic": "نشخوار فکری",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

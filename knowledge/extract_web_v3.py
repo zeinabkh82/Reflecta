@@ -187,19 +187,26 @@ def replay():
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--limit',type=int,default=36)
+    parser.add_argument('--limit',type=int)
+    parser.add_argument('--new-only', action='store_true', help='Fetch only previously unseen URLs')
     parser.add_argument('--retry',action='store_true',help='Retry failed URLs only')
     parser.add_argument('--offline',action='store_true')
     args=parser.parse_args()
     if args.offline:
         return replay()
     urls=[u.strip() for u in (BASE/'metadata'/'urls.txt').read_text(encoding='utf-8-sig').splitlines() if u.strip()]
-    if len(urls)!=36 or len(set(urls))!=36 or any(not u.startswith('https://') or u.count('https://')!=1 or not urlsplit(u).hostname for u in urls):
-        raise SystemExit('Check urls.txt: expected 36 unique HTTPS URLs')
+    if not urls or len(set(urls))!=len(urls) or any(not u.startswith('https://') or u.count('https://')!=1 or not urlsplit(u).hostname for u in urls):
+        raise SystemExit('Check urls.txt: expected unique HTTPS URLs')
     OUT.mkdir(exist_ok=True,parents=True)
     report=OUT/'report.json'
     records=json.loads(report.read_text(encoding='utf-8')) if report.exists() else {}
-    records={u:records[u] for u in urls if u in records}
+    if args.new_only:
+        urls = [url for url in urls if url not in records]
+        if not urls:
+            print("No new URLs")
+            return
+    else:
+        records = {u: records[u] for u in urls if u in records}
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         for i,url in enumerate(urls[:args.limit],1):

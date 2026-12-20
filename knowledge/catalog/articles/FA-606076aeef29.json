@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-606076aeef29",
+  "title": "اهمال کاری چیست؟ معرفی انواع، دلایل اصلی و روش‌های درمان",
+  "language": "fa",
+  "text_sha256": "7854d5b8ea082369bf48974d1263b9c92a55061fff0009a06d97fe05e2bbc525",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/procrastination/"
+  },
+  "classification": {
+    "category": "کار و عادت‌ها",
+    "topic": "اهمال‌کاری",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

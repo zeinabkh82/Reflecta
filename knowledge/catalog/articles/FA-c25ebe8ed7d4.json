@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-c25ebe8ed7d4",
+  "title": "اضطراب ناشی از کمال‌گرایی: چگونه انتظارات غیرواقعی ذهن ما را مختل می‌کنند؟",
+  "language": "fa",
+  "text_sha256": "3a801552d4383a538254448c9608382b650eba680d0e6192e6d8e99399deb412",
+  "source": {
+    "type": "web",
+    "url": "https://razavibrain.com/blog/psychology-clinic/اضطراب-ناشی-از-کمال-گرایی/"
+  },
+  "classification": {
+    "category": "خودارزیابی",
+    "topic": "کمال‌گرایی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

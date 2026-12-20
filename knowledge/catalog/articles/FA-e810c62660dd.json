@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-e810c62660dd",
+  "title": "خود سرزنشگری چیست و چه راهکارهای درمانی دارد؟",
+  "language": "fa",
+  "text_sha256": "63aa0cd99d4e1eca8d6dc946f46b9339c7cc50dc5fb18c69da988ad61b2726e9",
+  "source": {
+    "type": "web",
+    "url": "https://www.dr-zakeri.com/خود-سرزنشگری/"
+  },
+  "classification": {
+    "category": "خودارزیابی",
+    "topic": "خودسرزنشی",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}

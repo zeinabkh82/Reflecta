@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FA-cd12f2786339",
+  "title": "رابطه لانگ دیستنس چیست؟ مزایا و معایب + معرفی ۶ برنامه",
+  "language": "fa",
+  "text_sha256": "a569dfc4ace2a33c163ab56c431c020c4b6147475fc1017aed20b9e4889b1983",
+  "source": {
+    "type": "web",
+    "url": "https://www.darmankade.com/blog/long-distance-relationship/"
+  },
+  "classification": {
+    "category": "روابط",
+    "topic": "رابطه از راه دور",
+    "tags": [],
+    "related_emotions": [],
+    "related_topics": []
+  },
+  "enrichment": {
+    "summary": null,
+    "keywords": [],
+    "exercises": [],
+    "writing_prompts": []
+  },
+  "review": {
+    "status": "pending_review",
+    "notes": ""
+  },
+  "extensions": {}
+}
